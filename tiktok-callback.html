@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TikTok Sign-in</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>TikTok sign-in</h1>
+<div id="out"><p class="muted">No sign-in code in this address.</p></div>
+<script>
+const q = new URLSearchParams(location.search), out = document.getElementById("out");
+if (q.get("code")) {
+  out.innerHTML = '<p>Copy this code back into the terminal:</p><code id="c"></code><p><button id="b">Copy</button></p>';
+  document.getElementById("c").textContent = q.get("code");
+  document.getElementById("b").onclick = () => navigator.clipboard.writeText(q.get("code"));
+} else if (q.get("error")) {
+  out.textContent = "TikTok returned an error: " + q.get("error") + " " + (q.get("error_description") || "");
+}
+</script>
+</body></html>
